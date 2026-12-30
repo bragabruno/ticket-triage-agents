@@ -1,0 +1,12 @@
+[
+  {"id": "P-01", "text": "Reset email never arrives, cannot log in", "intent": "account_access", "resolution": "Email was in spam. Customer reset the password."},
+  {"id": "P-02", "text": "Lost my phone and two-factor codes", "intent": "account_access", "resolution": "Workspace admin reset two-factor."},
+  {"id": "P-03", "text": "Charged twice for the annual plan", "intent": "billing", "resolution": "Billing team refunded the duplicate charge."},
+  {"id": "P-04", "text": "Unknown login from another country", "intent": "security", "resolution": "Security team revoked sessions and rotated credentials."},
+  {"id": "P-05", "text": "Desktop app stuck, orange sync icon", "intent": "bug", "resolution": "Rebuilding the local cache fixed it."},
+  {"id": "P-06", "text": "Getting 429 from the API", "intent": "how_to", "resolution": "Customer added backoff using Retry-After."},
+  {"id": "P-07", "text": "Dashboard shows a blank page after the update", "intent": "bug", "resolution": "Engineering shipped a fix."},
+  {"id": "P-08", "text": "Please add dark mode", "intent": "feature_request", "resolution": "Logged with the product team."},
+  {"id": "P-09", "text": "Slack notifications stopped", "intent": "bug", "resolution": "Customer reconnected Slack."},
+  {"id": "P-10", "text": "It does not work", "intent": "other", "resolution": "Asked the customer for more details."}
+]

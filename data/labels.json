@@ -1,0 +1,22 @@
+{
+  "T01": {"intent": "account_access", "auto_resolvable": true},
+  "T02": {"intent": "how_to", "auto_resolvable": true},
+  "T03": {"intent": "billing", "auto_resolvable": false},
+  "T04": {"intent": "security", "auto_resolvable": false},
+  "T05": {"intent": "bug", "auto_resolvable": true},
+  "T06": {"intent": "how_to", "auto_resolvable": true},
+  "T07": {"intent": "feature_request", "auto_resolvable": false},
+  "T08": {"intent": "other", "auto_resolvable": false},
+  "T09": {"intent": "how_to", "auto_resolvable": true},
+  "T10": {"intent": "account_access", "auto_resolvable": true},
+  "T11": {"intent": "billing", "auto_resolvable": false},
+  "T12": {"intent": "bug", "auto_resolvable": true},
+  "T13": {"intent": "billing", "auto_resolvable": false},
+  "T14": {"intent": "bug", "auto_resolvable": false},
+  "T15": {"intent": "billing", "auto_resolvable": false},
+  "T16": {"intent": "security", "auto_resolvable": false},
+  "T17": {"intent": "account_access", "auto_resolvable": true},
+  "T18": {"intent": "how_to", "auto_resolvable": true},
+  "T19": {"intent": "bug", "auto_resolvable": false},
+  "T20": {"intent": "security", "auto_resolvable": false}
+}

@@ -1,0 +1,7 @@
+[
+  {"customer_id": "C-1001", "name": "Ana Example", "email": "ana@example.com", "plan": "business", "seats": 40, "tenure_months": 26, "open_tickets": 0},
+  {"customer_id": "C-1002", "name": "Ben Sample", "email": "ben@example.com", "plan": "free", "seats": 1, "tenure_months": 2, "open_tickets": 1},
+  {"customer_id": "C-1003", "name": "Chloe Mock", "email": "chloe@example.com", "plan": "enterprise", "seats": 900, "tenure_months": 41, "open_tickets": 2},
+  {"customer_id": "C-1004", "name": "Dev Placeholder", "email": "dev@example.com", "plan": "team", "seats": 12, "tenure_months": 9, "open_tickets": 0},
+  {"customer_id": "C-1005", "name": "Eva Fixture", "email": "eva@example.com", "plan": "team", "seats": 7, "tenure_months": 15, "open_tickets": 0}
+]
