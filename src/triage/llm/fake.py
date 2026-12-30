@@ -86,7 +86,8 @@ def resolve(prompt: str) -> dict[str, Any]:
         reply = "Thanks for reaching out. A colleague will look into this and reply."
         return {"reply": reply, "sources": [], "confidence": 0.2}
     source, score, text = passages[0]
-    reply = f"Thanks for reaching out. {text}\n\nIf this does not help, reply to this message."
+    answer = text.partition("\n")[2]  # drop the article title
+    reply = f"Thanks for reaching out. {answer}\n\nIf this does not help, reply to this message."
     confidence = round(min(0.95, 0.5 + float(score)), 2)
     return {"reply": reply, "sources": [source], "confidence": confidence}
 

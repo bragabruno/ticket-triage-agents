@@ -103,3 +103,10 @@ def test_cache_failure_does_not_stop_the_call() -> None:
         get=Mock(side_effect=redis.ConnectionError), set=Mock(side_effect=redis.ConnectionError)
     )
     assert CachedLLM(counting_llm(), broken, 60).complete(REQUEST).text == "a"
+
+
+def test_missing_credentials_fail_at_startup(monkeypatch: pytest.MonkeyPatch) -> None:
+    empty = SimpleNamespace(api_key=None, auth_token=None, credentials=None)
+    monkeypatch.setattr(anthropic, "Anthropic", lambda: empty)
+    with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
+        AnthropicLLM("claude-opus-5-6")

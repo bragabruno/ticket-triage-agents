@@ -15,7 +15,7 @@ class AnthropicLLM:
     def __init__(self, model: str, client: anthropic.Anthropic | None = None) -> None:
         self.model = model
         self._price = price_for(model)
-        self._client = client or anthropic.Anthropic()
+        self._client = client or _client_from_env()
 
     def complete(self, request: LLMRequest) -> LLMResponse:
         try:
@@ -82,6 +82,14 @@ class AnthropicLLM:
                 for tool in request.tools
             ]
         return params
+
+
+def _client_from_env() -> anthropic.Anthropic:
+    """Refuse to start without credentials, rather than fail on every ticket."""
+    client = anthropic.Anthropic()
+    if not (client.api_key or client.auth_token or client.credentials):
+        raise RuntimeError("LLM_PROVIDER=anthropic needs credentials: set ANTHROPIC_API_KEY.")
+    return client
 
 
 def _to_api(message: Message) -> dict[str, Any]:
