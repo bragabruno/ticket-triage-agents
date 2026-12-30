@@ -77,7 +77,7 @@ uv run python scripts/send_samples.py
 
 ```text
 ticket                                    intent           priority  action          confidence  steps  cost
-T02 Export to CSV                         how_to           normal    auto_resolve    0.90        4      $0.0228
+T02 Export to CSV                         how_to           normal    auto_resolve    0.90        4      $0.0227
 T03 Charged twice this month              billing          high      route_to_queue  0.95        6      $0.0313
 T04 Someone logged in from another count  security         urgent    route_to_queue  0.80        4      $0.0196
 ...
