@@ -46,7 +46,7 @@ class Orchestrator:
         """Triage one ticket. `on_step` receives every step as soon as it happens."""
         messages = [Message(role="user", text=ctx.ticket_prompt())]
         try:
-            for ctx.turns in range(1, self._max_steps + 1):
+            for _ in range(self._max_steps):
                 if ctx.tokens >= self._token_budget:
                     return self._give_up(ctx, f"token budget of {self._token_budget} used up")
                 calls, assistant_message = self._decide(ctx, messages, on_step)

@@ -20,7 +20,6 @@ class RunContext:
     similar: list[dict[str, Any]] = field(default_factory=list)
     resolution: Resolution | None = None
     outcome: Outcome | None = None
-    turns: int = 0
     trace: list[TraceStep] = field(default_factory=list)
     input_tokens: int = 0
     output_tokens: int = 0
@@ -33,6 +32,10 @@ class RunContext:
     @property
     def tokens(self) -> int:
         return self.input_tokens + self.output_tokens
+
+    @property
+    def turns(self) -> int:
+        return sum(step.kind == "decision" for step in self.trace)
 
     def ticket_prompt(self) -> str:
         """The ticket, fenced so it reads as data. The guardrails do not rely on this."""
