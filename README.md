@@ -37,6 +37,56 @@ flowchart TD
     API --> PG[(PostgreSQL<br/>tickets and traces)]
 ```
 
+### The path of a ticket
+
+```mermaid
+sequenceDiagram
+    actor Customer
+    participant API
+    participant Redis
+    participant DB as PostgreSQL
+    participant Agent as Orchestrator
+    participant LLM
+    actor Human as Human reviewer
+
+    Customer->>API: POST /tickets
+    API->>Redis: Seen this exact ticket recently?
+    alt Duplicate
+        API->>DB: Load the earlier ticket
+        API-->>Customer: 200, earlier result
+    else New ticket
+        API->>DB: Save as processing
+        API->>Agent: Ticket with PII redacted
+        loop Until there is an outcome or a limit is hit
+            Agent->>LLM: Ticket and tool results so far
+            LLM-->>Agent: Next tool to call
+            Agent->>Agent: Run the tool
+            Agent->>DB: Save the trace steps
+        end
+        Agent-->>API: auto_resolve or route_to_queue
+        API->>DB: Save the result
+        API-->>Customer: 201, result
+    end
+    opt Ticket is pending_review
+        Human->>API: POST /tickets/{id}/review
+        API->>DB: Save approved or rejected
+    end
+```
+
+### Ticket statuses
+
+```mermaid
+stateDiagram-v2
+    [*] --> processing: POST /tickets
+    processing --> auto_resolved: guardrails allow it
+    processing --> pending_review: routed, limit hit or error
+    pending_review --> approved: human approves
+    pending_review --> rejected: human rejects
+    auto_resolved --> [*]
+    approved --> [*]
+    rejected --> [*]
+```
+
 ## Workflow vs agent
 
 A **workflow** is a path written in code: classify, then summarize, then search, then decide.
@@ -57,6 +107,23 @@ be recovered from. If your tickets all need the same four steps, build the workf
 **The agent chooses the path; code decides what is allowed.** The step limit, token budget and
 guardrails live outside the model, so a confused or manipulated model can waste a few tokens but
 cannot auto-resolve a billing ticket.
+
+### The agent loop
+
+```mermaid
+flowchart TD
+    Start([Redacted ticket]) --> Limits{Steps and tokens left?}
+    Limits -->|no| Human([Human queue])
+    Limits -->|yes| Ask[Model reads the transcript<br/>and picks tool calls]
+    Ask -->|model failure| Human
+    Ask --> Any{Any tool calls?}
+    Any -->|no| Nudge[Remind it to finish] --> Limits
+    Any -->|yes| Run[Validate arguments, run the tool<br/>and record a trace step]
+    Run --> Outcome{Outcome set?}
+    Outcome -->|auto_resolve allowed| Resolved([Auto-resolved])
+    Outcome -->|route_to_queue| Human
+    Outcome -->|no: result, error or denial| Back[Add the result to the transcript] --> Limits
+```
 
 The loop itself is in [`orchestrator.py`](src/triage/orchestrator.py), about 135 lines with no
 agent framework.
